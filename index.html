@@ -1,178 +1,91 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#171a18">
-<meta name="description" content="Solve Sitcom: discover hidden words, connect four clues, and name the show.">
-<title>Solve Sitcom — Demo 01</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Solve Sitcom: Sitcom Word Search Puzzle Game for True Fans</title>
+<meta name="description" content="A free sitcom puzzle game for 90s and 2000s fans. Solve clues, find hidden words, link four and name the show across 10 levels.">
+<meta property="og:title" content="Think you're a real sitcom lover?"><meta property="og:description" content="Find the words, link four, name the show. 10 levels of sitcom nostalgia."><meta property="og:type" content="website">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Solve Sitcom","genre":"Puzzle","description":"A sitcom word search and trivia puzzle game with 10 levels.","applicationCategory":"Game","operatingSystem":"Web browser"}</script>
+<link href="https://fonts.googleapis.com/css3?family=Libre+Baskerville:wght@400;700&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#f4efe4;--muted:#b9b4a8;--dark:#171a18;--panel:#222723;--line:#424940;--accent:#e4a94f;--green:#91b69a;--red:#d98172;--cell:#f8f2e7;--cellink:#242820;--shadow:0 16px 50px #0005}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#354139 0,#1d241f 38%,var(--dark) 75%);color:var(--ink);font-family:Georgia,'Times New Roman',serif;min-height:100vh}button,input{font:inherit}.wrap{max-width:1120px;margin:auto;padding:26px 22px 60px}.topline{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:16px;gap:12px}.brand{font:800 13px/1.2 Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}.issue{font:11px Arial,sans-serif;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}.hero{text-align:center;padding:42px 0 30px}.eyebrow{font:700 11px Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}h1{font-size:clamp(42px,8vw,76px);line-height:.95;letter-spacing:-.055em;margin:14px 0 12px;font-weight:700}.tagline{font-size:clamp(16px,2.3vw,20px);color:#d2cbbd;margin:0}.meta{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}.pill{border:1px solid #5a6258;border-radius:30px;padding:7px 12px;color:#d7d2c7;font:11px Arial,sans-serif;letter-spacing:.09em;text-transform:uppercase}.layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,.7fr);gap:22px;align-items:start}.card{background:linear-gradient(145deg,#252c27,#202521);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.board-card{padding:22px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}.section-head h2,.side-card h2,.guess-card h2{font:700 12px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;margin:0;color:#e8dfce}.section-head span{font:11px Arial,sans-serif;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:4px;max-width:650px;margin:auto;touch-action:none;user-select:none}.cell{aspect-ratio:1;border:0;border-radius:5px;background:var(--cell);color:var(--cellink);font:700 clamp(10px,2vw,17px)/1 Arial,sans-serif;padding:0;display:grid;place-items:center;cursor:crosshair;min-width:0}.cell.preview{background:#f2c66e;transform:scale(1.04)}.cell.found{background:#d6e6d1;color:#203126}.instructions{text-align:center;color:var(--muted);font:12px/1.55 Arial,sans-serif;margin:15px 0 0}.side{display:grid;gap:16px}.side-card,.guess-card{padding:20px}.collection{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px;min-height:46px}.empty{font:12px/1.5 Arial,sans-serif;color:#92988e;padding:10px 0}.word-chip{border:1px solid #667064;border-radius:8px;padding:9px 11px;color:#e5dfd2;background:#1a201b;font:800 11px Arial,sans-serif;letter-spacing:.1em;cursor:pointer}.word-chip:disabled{cursor:default;opacity:1}.word-chip.selected{outline:2px solid var(--accent);outline-offset:2px}.word-chip.correct{background:#293b2d;border-color:#64856b;color:#b9d5bd}.word-chip.wrong{background:#432b29;border-color:#a65e55;color:#f0b1a7}.progress-row{display:flex;justify-content:space-between;font:11px Arial,sans-serif;color:var(--muted);margin-top:17px}.track{height:5px;background:#40483f;border-radius:8px;margin-top:8px;overflow:hidden}.bar{height:100%;width:0;background:var(--accent);transition:width .2s}.small-note{font:11px/1.5 Arial,sans-serif;color:#8f958a;margin-top:12px}.instructions-box{font:13px/1.55 Arial,sans-serif;color:#c9c4b8;margin:12px 0}.btn{border:0;border-radius:8px;padding:12px 15px;background:var(--accent);color:#201a10;font:800 11px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}.btn:disabled{opacity:.35;cursor:not-allowed}.btn.secondary{background:transparent;border:1px solid #687064;color:#d6d1c5}.action-row{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:14px}.status{min-height:22px;font:12px/1.5 Arial,sans-serif;color:var(--muted);margin-top:11px}.status.good{color:#a8d1ad}.status.bad{color:#e5a095}.scoreline{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);margin-top:17px;padding-top:14px;font:11px Arial,sans-serif;color:var(--muted)}.scoreline strong{font-size:20px;color:var(--accent);font-variant-numeric:tabular-nums}.guess-card{display:none}.guess-card.show{display:block}.guess-form{display:flex;gap:8px;margin-top:13px}.guess-form input{min-width:0;flex:1;border:1px solid #626b60;border-radius:8px;background:#151a16;color:var(--ink);padding:12px;font:14px Arial,sans-serif;outline:none}.guess-form input:focus{border-color:var(--accent)}.reveal{display:none;margin-top:22px;padding:22px;border:1px solid #687d69;border-radius:14px;background:#202c23}.reveal.show{display:block}.reveal h2{font-size:26px;margin:0 0 8px}.reveal-intro{font:13px/1.6 Arial,sans-serif;color:#d3d9ce;margin:0 0 16px}.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.answer{background:#29372c;border:1px solid #4d6852;border-radius:9px;padding:13px}.answer b{font:800 12px Arial,sans-serif;letter-spacing:.12em;color:#c4dfc5}.answer span{display:block;font:12px/1.5 Arial,sans-serif;color:#d7ded4;margin-top:6px}.answer a{color:#e7bd72;text-decoration:none}.answer a:hover{text-decoration:underline}.bottom{margin-top:28px;border-top:1px solid var(--line);padding-top:18px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#8f958a;font:11px/1.5 Arial,sans-serif}.reset{background:transparent;border:1px solid #687064;color:#d6d1c5;border-radius:7px;padding:8px 11px;font:11px Arial,sans-serif;cursor:pointer}
+:root{--bg:#24205a;--card:#322d73;--ink:#fff6df;--sun:#ffc93c;--pop:#ff6f59;--ok:#5fe0b0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 'DM Sans',sans-serif}
+main{max-width:520px;margin:auto;padding:14px}h1,h2{font-weight:400;margin:6px 0}h1{color:var(--sun);font-size:30px}
+button,input{font:inherit;border-radius:10px;border:2px solid transparent;padding:8px 12px}button{background:var(--card);color:var(--ink);cursor:pointer}button:disabled{opacity:.4}
+#dial{display:flex;gap:6px;overflow-x:auto;padding:8px 0}#dial button{min-width:44px;flex:none}#dial .on{background:var(--sun);color:#222}#dial .done{border-color:var(--ok)}
+#grid{display:grid;gap:2px;touch-action:none;user-select:none;background:#15123d;padding:8px;border-radius:22px;border:4px solid var(--sun)}
+.c{aspect-ratio:1;display:grid;place-items:center;background:var(--ink);color:#222;font-weight:700;border-radius:5px;min-width:0}.c.sel{background:var(--sun)}.c.got{background:var(--ok)}.c.tip{outline:3px solid var(--pop)}
+.clue{background:var(--card);border-radius:12px;padding:10px 12px;margin:8px 0}.clue.got{border-left:6px solid var(--ok)}.clue.pick{outline:3px solid var(--sun)}.clue small{display:block;color:var(--sun)}
+.clue button{font-size:13px;padding:4px 9px;margin:6px 6px 0 0;background:var(--bg)}
+#msg{position:sticky;bottom:0;background:var(--pop);color:#1d1030;font-weight:700;padding:10px;border-radius:10px;text-align:center}
+input{width:100%;margin:8px 0}
 
-.hints-panel{padding:22px;margin-top:22px}.hint-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hint-card{border:1px solid #4c574d;background:#1c231e;border-radius:11px;padding:14px;min-width:0}.hint-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.hint-number{font:800 11px Arial,sans-serif;letter-spacing:.13em;color:var(--accent);text-transform:uppercase}.hint-direction{font:10px Arial,sans-serif;color:#c9c4b8;border:1px solid #596457;border-radius:20px;padding:5px 8px}.hint-text{font:13px/1.55 Arial,sans-serif;color:#e0dccf;margin:12px 0;min-height:40px}.hint-actions{display:flex;align-items:center;justify-content:space-between;gap:8px}.hint-step{font:10px Arial,sans-serif;color:#9fa79b}.hint-btn{border:1px solid #687064;border-radius:7px;padding:8px 10px;background:transparent;color:#e4c184;font:700 10px Arial,sans-serif;letter-spacing:.06em;cursor:pointer}.hint-btn:disabled{opacity:.35;cursor:default}.hint-card.solved{border-color:#64856b;background:#202b23}.hint-card.solved .hint-number{color:#a9d3ad}.hint-solved{font:10px Arial,sans-serif;color:#a9d3ad;letter-spacing:.08em;text-transform:uppercase}
-@media(max-width:760px){.hints-panel{padding:14px}.hint-grid{grid-template-columns:1fr}}
+body{font-size:17px;background:radial-gradient(circle at 15% 0,#6a2c91,transparent 45%),radial-gradient(circle at 90% 10%,#0f6e8c,transparent 40%),var(--bg);min-height:100vh}
+h1{text-align:center;font-size:clamp(34px,7vw,64px);text-shadow:4px 4px 0 var(--pop),0 0 24px #ffc93c88}main>h1+div{text-align:center}
+#score{color:var(--ok);margin:6px 0}
+#grid{box-shadow:0 0 0 5px #24205a,0 0 0 9px var(--pop),0 0 34px #ffc93c99;margin:10px 0}.c{cursor:pointer;font-size:clamp(14px,4.2vw,22px)}
+.clue.got{background:#1d6b59}.clue.pick{background:#8a5a00}.clue.bad{background:#8c2f45;text-decoration:line-through}.clue.core{background:#178a5b;border-left-color:var(--sun)}
+.big,#final button{background:var(--sun);color:#222;font-weight:700;width:100%;margin:6px 0}
+.fx{position:fixed;top:-20px;font-size:24px;pointer-events:none;animation:fall 2.2s linear forwards}@keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
+@media(min-width:900px){main{max-width:1140px}#dial{justify-content:center}#play{display:grid;grid-template-columns:minmax(0,560px) 1fr;gap:30px;align-items:start}#board{position:sticky;top:12px}#side{max-height:calc(100vh - 24px);overflow:auto;padding:4px}.c{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.fx{display:none}}
 
-@media(max-width:760px){.wrap{padding:18px 13px 40px}.hero{padding:34px 0 24px}.layout{grid-template-columns:1fr}.board-card{padding:13px}.grid{gap:3px}.cell{border-radius:3px;font-size:clamp(9px,2.9vw,15px)}.word-chip{padding:9px 8px}.answers{grid-template-columns:1fr}}
-@media(max-width:390px){.grid{gap:2px}.guess-form{flex-direction:column}.guess-form .btn{width:100%}}
-</style>
-</head>
-<body>
-<div class="wrap">
-<header class="topline"><div class="brand">Solve Sitcom</div><div class="issue">The pilot collection · Demo 01</div></header>
-<section class="hero"><div class="eyebrow">Find the words. Connect the clues. Name the show.</div><h1>One of a kind.<br>Nothing ordinary.</h1><p class="tagline">Ten hidden words. Follow the clues, use directions wisely, connect four references and name the sitcom.</p><div class="meta"><span class="pill">Puzzle 01</span><span class="pill">Difficulty 4 / 5</span><span class="pill">15 × 15 · Expert</span><span class="pill">10 hidden words</span></div></section>
-<main class="layout">
-<section class="card board-card" aria-label="Word search puzzle"><div class="section-head"><h2>The word search</h2><span>All 8 directions</span></div><div id="grid" class="grid" aria-label="15 by 15 letter grid"></div><p class="instructions">No answer list is provided. Use the clue cards below to narrow your search. Each clue gives a direction and three progressively clearer hints. Drag across a word, or tap its first and last letters.</p></section>
-<aside class="side">
-<section class="card side-card"><div class="section-head"><h2>Your discoveries</h2><span id="count">0 / 10</span></div><div id="collection" class="collection"><div class="empty" id="empty">Your discovered words will appear here. Nothing is revealed in advance.</div></div><div class="progress-row"><span>Words discovered</span><span id="percent">0%</span></div><div class="track"><div id="bar" class="bar"></div></div><p class="small-note">There are exactly 10 intended words: four connected clues and six decoys. Find all ten to unlock LINK.</p></section>
-<section class="card side-card" id="linkCard"><div class="section-head"><h2>Connect four</h2><span id="linkProgress">Locked</span></div><p class="instructions-box" id="linkInstructions">Discover all 10 words before you can submit a connection. Then select four words and press LINK. Correct connections turn green; incorrect ones turn red.</p><div class="action-row"><button class="btn" id="linkBtn" disabled>Link</button><button class="btn secondary" id="clearBtn" disabled>Clear selection</button></div><div id="linkStatus" class="status" aria-live="polite">Find all 10 words to unlock the connection round.</div><div class="small-note">Each newly confirmed word earns 10 points. Each incorrect connection costs 10 points. Confirmed green words stay locked.</div></section>
-<section class="card guess-card" id="guessCard"><div class="section-head"><h2>Name the sitcom</h2><span>Final connection</span></div><p class="instructions-box">All four connections are correct. Which sitcom do they point to? A wrong guess costs 60 points; a correct guess earns 60.</p><form id="guessForm" class="guess-form"><input id="guess" type="text" placeholder="Which sitcom?" autocomplete="off" aria-label="Your sitcom guess"><button class="btn" id="guessBtn" type="submit">Lock it in</button></form><div id="guessStatus" class="status" aria-live="polite"></div></section>
-<section class="card side-card"><div class="section-head"><h2>Your score</h2><span>Can go below zero</span></div><div class="scoreline" style="border-top:0;margin-top:0;padding-top:0"><span>Current score</span><strong id="score">0</strong></div><p class="small-note">Discovery itself earns no points. Your score comes from making the right connections and identifying the sitcom.</p></section>
-</aside></main>
-
-<section class="card hints-panel" aria-label="Progressive word hints">
-  <div class="section-head"><h2>Clue cards</h2><span>10 clues · 8 directions</span></div>
-  <p class="instructions-box">Each card points to one hidden word. The direction is provided from the first letter to the last. Start with Hint 1; reveal stronger hints only when you need them. Solved cards will be marked automatically.</p>
-  <div id="hintCards" class="hint-grid"></div>
-</section>
-<section id="reveal" class="reveal"><h2>That's the show.</h2><p class="reveal-intro">The four connecting words point to <strong>Seinfeld</strong>. Each clue takes you back to a specific episode.</p><div class="answers">
-<div class="answer"><b>BOSCO</b><span><strong>“The Secret Code” — Season 7, Episode 7.</strong> George's ATM code becomes the centre of an increasingly ridiculous situation. <a href="https://www.tvmaze.com/shows/530/seinfeld/episodeguide" target="_blank" rel="noopener">Episode guide ↗</a></span></div>
-<div class="answer"><b>KAVORKA</b><span><strong>“The Conversion” — Season 5, Episode 11.</strong> The Latvian Orthodox priests describe Kramer's irresistible animal magnetism with this peculiar word. <a href="https://www.youtube.com/watch?v=o3ctwuaXa-A" target="_blank" rel="noopener">Clip reference ↗</a></span></div>
-<div class="answer"><b>RYE</b><span><strong>“The Rye” — Season 7, Episode 11.</strong> A marble rye loaf becomes the object of a family feud and a covert bread-replacement mission. <a href="https://tv.apple.com/us/episode/the-rye/umc.cmc.as093ki11md8usvikh9obbwd?showId=umc.cmc.7wi0fpx37shx0bfxau56ufps" target="_blank" rel="noopener">Episode reference ↗</a></span></div>
-<div class="answer"><b>WORTHY</b><span><strong>“The Sponge” — Season 7, Episode 9.</strong> Elaine's dwindling supply forces her to decide whether a date is “sponge-worthy.” <a href="https://tv.apple.com/us/episode/the-sponge/umc.cmc.6xcnstr2l2z0ckcrpaoef66as?showId=umc.cmc.7wi0fpx37shx0bfxau56ufps" target="_blank" rel="noopener">Episode reference ↗</a></span></div>
-</div><p class="small-note">The six decoys include PIVOT, a deliberate trap clue associated with Friends. The other decoys are LANTERN, ORCHARD, COMPASS, WHISPER and THUNDER.</p></section>
-<footer class="bottom"><span>© Solve Sitcom · An original word-search puzzle experience.</span><span><button class="reset" id="reset">Restart puzzle</button></span><span>Unofficial fan-made demo. Seinfeld and related marks belong to their respective owners.</span></footer>
-</div>
-<script>
-'use strict';
-const ROWS=[
-'QFQAVRVZTXBWSRA',
-'MHLFAXGAMOHPEZU',
-'XVAICEYRKIVDSMJ',
-'SUNAEZHCSJNIHXI',
-'TITQTTUPOUCCPAJ',
-'ADEIRNEGHMBKMYQ',
-'LURTDRXTLLPLBWL',
-'LMNXRKAVORKAMIY',
-'EVKOAIJRDMVFSLX',
-'NLAXHGSHBOSCOSJ',
-'GDQOCUHUGMYHYOF',
-'JQLARRUYSJFTAVJ',
-'RRRFONHTFHJLWSZ',
-'MQIEMOSDPFCXALA',
-'ICSWATJYHTROWGJ'
-];
-const WORDS=['BOSCO','KAVORKA','RYE','WORTHY','LANTERN','ORCHARD','COMPASS','WHISPER','THUNDER','PIVOT'];
-
-const HINTS=[
- {word:'BOSCO',direction:'Left to right',hints:[
-  'A secret can be hidden in something surprisingly ordinary.',
-  'George needs a memorable code for a machine guarding something valuable.',
-  'Think of George’s ATM password in “The Secret Code”.'
- ]},
- {word:'KAVORKA',direction:'Left to right',hints:[
-  'Some people seem to possess an inexplicable effect on others.',
-  'Kramer’s unusual charm becomes a subject of discussion involving religion.',
-  'The Latvian Orthodox priests’ word for Kramer’s irresistible animal magnetism.'
- ]},
- {word:'RYE',direction:'Right to left',hints:[
-  'A humble food becomes the centre of a surprisingly serious dispute.',
-  'A family disagreement involves a loaf that is taken, returned and replaced.',
-  'The type of bread at the centre of “The Rye”.'
- ]},
- {word:'WORTHY',direction:'Right to left',hints:[
-  'Scarcity can make a decision about a date unusually important.',
-  'Elaine has a limited supply and must decide who deserves one.',
-  'Complete Elaine’s famous “___-worthy” test in “The Sponge”.'
- ]},
- {word:'LANTERN',direction:'Top to bottom',hints:[
-  'A portable object can bring light into darkness.',
-  'It is useful when a candle or electric bulb is not enough.',
-  'A covered light with a handle, often used outdoors.'
- ]},
- {word:'ORCHARD',direction:'Bottom to top',hints:[
-  'Think of a place where nature is arranged for a harvest.',
-  'Fruit trees grow together in this kind of cultivated area.',
-  'An area of land planted with fruit trees.'
- ]},
- {word:'COMPASS',direction:'Top-left to bottom-right',hints:[
-  'When you lose your way, this can help you find it.',
-  'It points towards a fixed direction and helps with navigation.',
-  'A navigation instrument with a magnetic needle.'
- ]},
- {word:'WHISPER',direction:'Top-right to bottom-left',hints:[
-  'Not every message is meant to be heard by everyone.',
-  'This is a way of speaking very quietly.',
-  'To speak softly, almost under your breath.'
- ]},
- {word:'THUNDER',direction:'Bottom-left to top-right',hints:[
-  'A dramatic sound can follow a flash in the sky.',
-  'You may hear it during a storm, after seeing lightning.',
-  'The loud rumbling sound produced by lightning.'
- ]},
- {word:'PIVOT',direction:'Bottom-right to top-left',hints:[
-  'A small change can alter the direction of a whole situation.',
-  'It can be a central point around which something turns.',
-  'A word famously shouted during a furniture-moving scene in Friends.'
- ]}
-];
-const hintCardsEl=document.getElementById('hintCards');
-const hintStages=new Map();
-function renderHints(){
- HINTS.forEach((item,i)=>{
-  hintStages.set(item.word,0);
-  const card=document.createElement('article');card.className='hint-card';card.dataset.word=item.word;
-  const top=document.createElement('div');top.className='hint-top';
-  const number=document.createElement('span');number.className='hint-number';number.textContent=`Clue ${String(i+1).padStart(2,'0')}`;
-  const direction=document.createElement('span');direction.className='hint-direction';direction.textContent=item.direction;
-  top.append(number,direction);
-  const hint=document.createElement('p');hint.className='hint-text';hint.textContent=item.hints[0];
-  const actions=document.createElement('div');actions.className='hint-actions';
-  const step=document.createElement('span');step.className='hint-step';step.textContent='Hint 1 of 3';
-  const btn=document.createElement('button');btn.className='hint-btn';btn.type='button';btn.textContent='Reveal stronger hint';
-  btn.addEventListener('click',()=>{
-   const stage=hintStages.get(item.word);
-   if(stage<2){const next=stage+1;hintStages.set(item.word,next);hint.textContent=item.hints[next];step.textContent=`Hint ${next+1} of 3`;btn.disabled=next===2;if(next===2)btn.textContent='All hints revealed';}
-  });
-  actions.append(step,btn);card.append(top,hint,actions);hintCardsEl.append(card);
- });
-}
-function markHintSolved(word){
- const card=hintCardsEl.querySelector(`.hint-card[data-word="${word}"]`);
- if(!card)return;card.classList.add('solved');
- const actions=card.querySelector('.hint-actions');actions.innerHTML='<span class="hint-solved">Word discovered</span>';
-}
-
-const CONNECTED=new Set(['BOSCO','KAVORKA','RYE','WORTHY']);
-const TARGET_SHOW='SEINFELD';
-const gridEl=document.getElementById('grid'),collectionEl=document.getElementById('collection');
-const found=new Set(),foundCells=new Set(),confirmed=new Set(),rejected=new Set(),selected=new Set();
-let score=0,tapStart=null,pointerStart=null,dragging=false,preview=[];
-const key=(r,c)=>`${r},${c}`;
-function cellAt(r,c){return gridEl.querySelector(`.cell[data-r="${r}"][data-c="${c}"]`)}
-function makeGrid(){ROWS.forEach((row,r)=>[...row].forEach((letter,c)=>{const b=document.createElement('button');b.className='cell';b.type='button';b.textContent=letter;b.dataset.r=r;b.dataset.c=c;b.setAttribute('aria-label',`Row ${r+1}, column ${c+1}, ${letter}`);b.addEventListener('pointerdown',onPointerDown);gridEl.appendChild(b)}));}
-function pathBetween(a,b){const dr=b.r-a.r,dc=b.c-a.c;if(dr===0&&dc===0)return [a];if(!(dr===0||dc===0||Math.abs(dr)===Math.abs(dc)))return null;const sr=Math.sign(dr),sc=Math.sign(dc),len=Math.max(Math.abs(dr),Math.abs(dc)),path=[];for(let i=0;i<=len;i++)path.push({r:a.r+sr*i,c:a.c+sc*i});return path}
-function wordOnPath(path){if(!path||path.length<2)return null;const s=path.map(p=>ROWS[p.r][p.c]).join(''),rev=[...s].reverse().join('');return WORDS.find(w=>!found.has(w)&&(w===s||w===rev))||null}
-function clearPreview(){preview.forEach(p=>cellAt(p.r,p.c)?.classList.remove('preview'));preview=[]}
-function showPreview(a,b){clearPreview();const path=pathBetween(a,b);if(!path)return;preview=path;path.forEach(p=>cellAt(p.r,p.c)?.classList.add('preview'))}
-function pointCell(x,y){const el=document.elementFromPoint(x,y);if(!el||!el.classList.contains('cell'))return null;return {r:+el.dataset.r,c:+el.dataset.c}}
-function onPointerDown(e){if(e.button!==undefined&&e.button!==0)return;e.preventDefault();pointerStart={r:+e.currentTarget.dataset.r,c:+e.currentTarget.dataset.c};dragging=false;}
-document.addEventListener('pointermove',e=>{if(!pointerStart)return;const p=pointCell(e.clientX,e.clientY);if(p){if(p.r!==pointerStart.r||p.c!==pointerStart.c)dragging=true;showPreview(pointerStart,p)}});
-document.addEventListener('pointerup',e=>{if(!pointerStart)return;const end=pointCell(e.clientX,e.clientY)||pointerStart;if(dragging){const path=pathBetween(pointerStart,end),w=wordOnPath(path);if(w)markFound(w,path);else setDiscoveryStatus('That line is not one of the hidden words. Try another.','bad')}else handleTap(pointerStart);pointerStart=null;dragging=false;clearPreview()});
-document.addEventListener('pointercancel',()=>{pointerStart=null;dragging=false;clearPreview()});
-function handleTap(p){if(!tapStart){tapStart=p;showPreview(p,p);setDiscoveryStatus('Starting letter selected. Now tap the last letter.','');return}const path=pathBetween(tapStart,p),w=wordOnPath(path);tapStart=null;clearPreview();if(w)markFound(w,path);else setDiscoveryStatus('No hidden word on that line. Try again.','bad')}
-function setDiscoveryStatus(t,kind){document.getElementById('linkStatus').textContent=t;document.getElementById('linkStatus').className='status'+(kind?' '+kind:'')}
-function markFound(w,path){if(found.has(w))return;found.add(w);markHintSolved(w);path.forEach(p=>foundCells.add(key(p.r,p.c)));path.forEach(p=>cellAt(p.r,p.c)?.classList.add('found'));const empty=document.getElementById('empty');if(empty)empty.remove();const chip=document.createElement('button');chip.type='button';chip.className='word-chip';chip.textContent=w;chip.dataset.word=w;chip.disabled=true;collectionEl.appendChild(chip);const n=found.size;document.getElementById('count').textContent=`${n} / 10`;document.getElementById('percent').textContent=`${Math.round(n/10*100)}%`;document.getElementById('bar').style.width=`${n/10*100}%`;if(n===10){unlockLinks();setDiscoveryStatus('All 10 words discovered. Select four words and press LINK.','good')}else setDiscoveryStatus(`${w} discovered. ${10-n} word${10-n===1?'':'s'} left.`,'good')}
-function unlockLinks(){document.getElementById('linkProgress').textContent='Unlocked';document.getElementById('linkInstructions').textContent='Select four words and press LINK. Correct words turn green and stay locked. Replace the red words on your next attempt.';document.getElementById('linkBtn').disabled=false;document.getElementById('clearBtn').disabled=false;document.querySelectorAll('.word-chip').forEach(chip=>{chip.disabled=false;chip.addEventListener('click',()=>toggleSelect(chip.dataset.word))})}
-function toggleSelect(w){if(confirmed.has(w))return;if(selected.has(w))selected.delete(w);else{const needed=4-confirmed.size;if(selected.size>=needed)return;selected.add(w)}renderChips();document.getElementById('linkBtn').textContent=confirmed.size?'Link remaining':'Link';}
-function renderChips(){document.querySelectorAll('.word-chip').forEach(chip=>{const w=chip.dataset.word;chip.classList.toggle('selected',selected.has(w));chip.classList.toggle('correct',confirmed.has(w));chip.classList.toggle('wrong',rejected.has(w)&&!confirmed.has(w));chip.disabled=confirmed.has(w)||found.size!==10})}
-document.getElementById('clearBtn').addEventListener('click',()=>{selected.clear();renderChips()});
-document.getElementById('linkBtn').addEventListener('click',()=>{const needed=4-confirmed.size;if(selected.size!==needed){setDiscoveryStatus(`Select exactly ${needed} more word${needed===1?'':'s'} before submitting.`,'bad');return}let right=0,wrong=0;for(const w of selected){if(CONNECTED.has(w)){confirmed.add(w);rejected.delete(w);right++;}else{rejected.add(w);wrong++;}}score+=right*10-wrong*10;updateScore();selected.clear();renderChips();if(confirmed.size===4){document.getElementById('guessCard').classList.add('show');document.getElementById('linkProgress').textContent='4 / 4 connected';document.getElementById('linkBtn').disabled=true;document.getElementById('clearBtn').disabled=true;setDiscoveryStatus(`All four connections confirmed. +${right*10} points. Now name the sitcom.`,'good');document.getElementById('guessCard').scrollIntoView({behavior:'smooth',block:'center'});}else{document.getElementById('linkProgress').textContent=`${confirmed.size} / 4 connected`;setDiscoveryStatus(`${right} correct (+${right*10}), ${wrong} incorrect (−${wrong*10}). Score updated. Select ${4-confirmed.size} replacement word${4-confirmed.size===1?'':'s'} and try again.`,wrong?'bad':'good')} });
-function updateScore(){document.getElementById('score').textContent=score}
-document.getElementById('guessForm').addEventListener('submit',e=>{e.preventDefault();if(confirmed.size!==4)return;const val=document.getElementById('guess').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');if(!val){document.getElementById('guessStatus').textContent='Enter a sitcom title before submitting.';document.getElementById('guessStatus').className='status bad';return}if(val==='SEINFELD'){score+=60;updateScore();document.getElementById('guessStatus').textContent='Correct. You found the connection. +60 points.';document.getElementById('guessStatus').className='status good';document.getElementById('reveal').classList.add('show');document.getElementById('guessBtn').disabled=true;document.getElementById('guess').disabled=true;document.getElementById('reveal').scrollIntoView({behavior:'smooth',block:'start'});}else{score-=60;updateScore();document.getElementById('guessStatus').textContent='Not quite. −60 points. Try another sitcom title.';document.getElementById('guessStatus').className='status bad';document.getElementById('guess').select();}});
-document.getElementById('reset').addEventListener('click',()=>location.reload());
-renderHints();
-makeGrid();
-</script>
-</body>
-</html>
+:root{--bg:#202833;--card:#2b3543;--ink:#e9e5dc;--sun:#cdb27a;--pop:#b98a86;--ok:#9dbfa6}
+body{background:var(--bg)}h1,h2,#score{font-family:'Libre Baskerville',Georgia,serif}h1{text-shadow:none;font-weight:700}#score{font-size:17px}
+#grid{background:#171e27;border:1px solid var(--sun);box-shadow:0 8px 28px #0004;border-radius:16px}
+.c{background:#e4dfd3;color:#27303b}.c.sel{background:#d8c08c}.c.got{background:#a9c7b0}
+.clue.got{background:#33453f}.clue.pick{background:#54492f;outline-width:2px}.clue.bad{background:#4d363a;color:#d9c3c3}.clue.core{background:#3f604c}
+#msg{background:#d8c08c;color:#27303b}.fx{display:none}
+.hook,.about{max-width:680px;margin:18px auto;text-align:center}.about{margin-top:36px}a{color:var(--sun)}
+</style></head><body><main>
+<h1>Solve Sitcom</h1><div class="hook"><h2>Think you’re a real sitcom lover?</h2><p>For me, sitcoms were never just shows. They were therapy. So I made this game for everyone who has a “comfort episode”.</p><p>Find a word +50. Link the four +200. Name the show +500. Hint −10, first letter −20.</p></div>
+<div id="dial"></div><div id="play"><div id="board"><h2 id="title"></h2><div id="score"></div><div id="grid"></div><div id="msg">Swipe across a word, or tap its first and last letter.</div></div><div id="side"><div id="final"></div><div id="list"></div></div></div>
+<section class="about"><h2>How to play this sitcom puzzle</h2><p>Each of the 10 channels hides seven words. Read the clues and find them in the grid. Four come from one mystery sitcom and three are guest stars from other shows. Link the right four, then name the show.</p>
+<h2>Who is it for?</h2><p>Anyone who grew up on 90s and 2000s comedy: the catchphrases, the couches, the coffee and the running jokes.</p>
+<p><small>An unofficial fan-made game, not affiliated with or endorsed by any network or studio. All show names belong to their owners. <a href="privacy.html">Privacy policy</a></small></p></section>
+</main><script>
+const L=`Friends|The one with the sofa|PIVOT:A one-word order shouted while furniture loses to a staircase:Think of turning;UNAGI:A state of total awareness, he insists, tapping his temple:On a menu, it's freshwater eel;LOBSTER:She says this creature shows who is meant to be together:Seafood with claws;SMELLYCAT:A coffeehouse ballad about a pet nobody wants to sniff:What are they feeding you?;VANDELAY:A fake latex company that keeps a job hunt alive:George wants to be an importer/exporter;URKEL:Suspenders, big glasses and "Did I do that?":Steve from next door;HAVEMERCY:Two words an uncle with great hair says when impressed:Uncle Jesse
+How I Met Your Mother|Kids, sit down|UMBRELLA:A yellow object that carries a whole love story:Needed when it rains;LEGENDARY:Wait for it... the night will be this:He wears suits;PINEAPPLE:A tropical mystery on the nightstand after a hazy night:A spiky fruit;SLAPBET:A wager whose prize is delivered by open palm:Marshall collects for years;MOOPS:A trivia card misprint starts a war with a boy in a bubble:Should say Moors;MOCKOLATE:A chef is paid to cook with this dreadful synthetic sweet:Monica's job;FEENY:A teacher who is also the wise man over the backyard fence:Cory can't escape him
+The Big Bang Theory|Knock knock knock|BAZINGA:The victory cry that follows a prank by a genius:Starts with B, ends in a zing;SOFTKITTY:A lullaby demanded during illness:Warm, little, ball of fur;SPOT:One precise seat that no guest may occupy:"You're in my...";ROOMMATE:This kind of agreement covers even bathroom schedules:Someone who shares your flat;HOWYOUDOIN:Three words, one eyebrow, a hungry actor's opening line:Joey;STAPLER:Office supply found suspended in jelly:Jim's prank;YADA:Say it thrice to skip the important part of a story:George dates a woman who overuses it
+The Fresh Prince of Bel-Air|Flipped and turned upside down|CARLTON:A preppy cousin whose arm swing became a dance:Loves Tom Jones;GEOFFREY:A British butler armed with dry insults:Sounds like Jeffrey;PLAYGROUND:Where the hero says he spent most of his days:Swings and slides;JAZZ:A best friend regularly thrown out of the front door:Also a music style;SERENITY:Shout this word, followed by "now", to stay calm:Frank Costanza;BEETS:Bears, ..., Battlestar Galactica:A purple vegetable;TOOLTIME:A TV show inside a TV show, where a handyman grunts:Tim Taylor hosts it
+The Office|That's what she said|DUNDIE:A cheap golden trophy given at a chain restaurant:Michael hosts the awards;SCHRUTE:A beet-farming family name with its own currency:Dwight;SCRANTON:The Pennsylvania town where paper is life:The Electric City;PRETZEL:One day a year, a twisted snack is all that matters:Stanley queues for it;KIMMY:The neighbour with smelly feet who never knocks:Gibbler;KELSO:A pretty, clumsy heartthrob who shouts "Burn!":Ashton's role;ZACKATTACK:A teenage dream band named after its blond leader:Bayside High
+Seinfeld|A story about nothing|FESTIVUS:A holiday for the rest of us, with a metal pole:Airing of grievances;KAVORKA:The lure of the animal, says a Latvian priest:Kramer has it;PUFFY:A pirate-like shirt agreed to by mistake:The low talker's design;MANSIERE:Rival name for the Bro, a support garment for men:Frank's preferred name;PHALANGE:A made-up surname Phoebe uses, also a finger bone:Regina;UGLYNAKED:A neighbour across the street, known by two unflattering words:Seen through the window;WILSON:A neighbour whose face hides behind a fence:He advises Tim
+Cheers|Where everybody knows|NORM:One name the whole room yells as he walks in:His stool is waiting;CLIFF:A mailman full of doubtful facts:Also a steep rock face;COACH:A sweet, muddled older man behind the counter:A sports trainer;BOSTON:The city whose basement bar is the second home:Famous for a tea party;PUDDY:A face-painting mechanic boyfriend of few words:Elaine dates him;SPARKLES:Surname of a teen pop star with a mall anthem:Robin's past;MINKUS:A brainy, curly-haired classmate devoted to Topanga:Stuart
+Frasier|I'm listening|SHERRY:The fortified drink two refined brothers sip:Sweet wine from Spain;SEATTLE:The rainy city with a needle in its skyline:Coffee capital;EDDIE:A little dog with a long, unnerving stare:Dad's terrier;NILES:A fussy psychiatrist who wipes chairs before sitting:Loves Daphne;SUITUP:Two words ordering a friend to dress sharply:Barney;SOUPNAZI:A strict vendor who can deny you lunch:"No soup for you!";TREEGER:A building super who takes dance lessons with a tenant:Joey helps him
+Scrubs|Daydream shift|EAGLE:Yelled as one best friend carries the other:A bird of prey;ROWDY:A stuffed dog with a lively name:Means noisy;APPLETINI:The fruity cocktail a young doctor orders proudly:Easy on the tini;JANITOR:A nameless nemesis with a mop:He cleans;GUNTHER:A bleach-blond coffee server with a long crush:Central Perk;CREED:The oddest old colleague, shares a name with a rock band:Quality assurance;BOSCO:A chocolate syrup that doubles as a secret bank code:George's PIN
+Malcolm in the Middle|Life is unfair|KRELBOYNE:A nickname for the gifted class:Starts with KREL;DEWEY:The strange, musical youngest-but-one brother:Also a library decimal system;REESE:A brawling brother who turns out to be a fine cook:Shares a name with peanut butter cups;HAL:A dad who throws himself into every odd hobby:Bryan Cranston;BALKI:A cheerful shepherd cousin from Mypos:Dance of joy;ALF:A furry alien with an appetite for cats:From Melmac;SCREECH:A squeaky-voiced nerd devoted to Lisa:Samuel Powers`.split('\n').map(r=>{let [s,t,w]=r.split('|');return{s,t,w:w.split(';').map((x,i)=>{let [a,c,h]=x.split(':');return{a,c,h,core:i<4}})}});
+const $=id=>document.getElementById(id);let S={s:{},max:0};try{S=JSON.parse(localStorage.ss3)||S}catch(e){}
+let n,G,N,start,sel,seed;const save=()=>{try{localStorage.ss3=JSON.stringify(S)}catch(e){}};
+const rnd=k=>(seed=(seed*48271)%2147483647)%k;
+function build(){const w=L[n].w,D=[[1,0],[0,1]].concat(n>2?[[1,1],[1,-1]]:[],n>6?[[-1,0],[0,-1],[-1,-1],[-1,1]]:[]);N=n<3?10:n<7?11:12;
+for(let t=1;;t++){seed=n*999+t;G=Array(N*N).fill('');if([...w].sort((a,b)=>b.a.length-a.a.length).every(o=>{for(let i=0;i<300;i++){let [dx,dy]=D[rnd(D.length)],x=rnd(N),y=rnd(N),p=[...o.a].map((c,j)=>[x+dx*j,y+dy*j]);
+if(p.every(([a,b],j)=>a>=0&&b>=0&&a<N&&b<N&&(!G[b*N+a]||G[b*N+a]==o.a[j]))){o.p=p.map(([a,b],j)=>(G[b*N+a]=o.a[j],b*N+a));return true}}return false}))break}
+G=G.map(c=>c||'ABCDEFGHIKLMNOPRSTUVWY'[rnd(22)])}
+function open(i){n=i;build();const q=S.s[n]=S.s[n]||{f:[],h:[],l:[],pick:[],out:[],link:0,done:0,bad:0,pen:0};start=null;sel=[];draw()}
+const pts=q=>q.f.reduce((t,a)=>t+50-(q.h.includes(a)?10:0)-(q.l.includes(a)?20:0),0)+q.link*200+q.done*500-q.pen;
+const total=()=>Object.values(S.s).reduce((t,q)=>t+Math.max(0,pts(q)),0);
+const say=m=>$('msg').textContent=m;
+function draw(){const q=S.s[n],l=L[n];$('title').textContent=`Channel ${n+1}: ${q.done?l.t:"Mystery show"}`;$('score').textContent=`Score ${total()} · ${q.f.length}/7 found`;
+$('dial').innerHTML=L.map((_,i)=>`<button class="${i==n?'on':''} ${S.s[i]?.done?'done':''}" ${i>S.max?'disabled':''} onclick="open_(${i})">${i+1}</button>`).join('');
+$('grid').style.gridTemplateColumns=`repeat(${N},1fr)`;
+$('grid').innerHTML=G.map((c,i)=>`<div class="c ${l.w.some(o=>q.f.includes(o.a)&&o.p.includes(i))?'got':''} ${l.w.some(o=>q.l.includes(o.a)&&!q.f.includes(o.a)&&o.p[0]==i)?'tip':''}" data-i="${i}">${c}</div>`).join('');
+$('list').innerHTML=l.w.map((o,i)=>{const f=q.f.includes(o.a);return `<div class="clue ${f?'got':''} ${q.pick.includes(o.a)?'pick':''} ${q.out.includes(o.a)?'bad':''} ${q.link&&o.core?'core':''}"><b>${f?o.a:'_ '.repeat(o.a.length)+'('+o.a.length+')'}</b><br>${o.c}${q.h.includes(o.a)?`<small>Hint: ${o.h}</small>`:''}<br>${f?(q.link||q.out.includes(o.a)?'':`<button onclick="pick(${i})">${q.pick.includes(o.a)?'Unpick':'Pick for the four'}</button>`):`<button onclick="help(${i},'h')">Hint −10</button><button onclick="help(${i},'l')">First letter −20</button>`}</div>`}).sort(()=>0).join('');
+$('final').innerHTML=q.done?`<h2>It’s ${l.s}!</h2><p>${pts(q)} points on this channel. ${n<9?'':'Final rank: '+(total()>9000?'Living Room Legend':total()>6500?'Regular at the café':'Loyal rerun watcher')+', '+total()+' points.'}</p>${n<9?`<button onclick="open_(${n+1})">Next channel</button>`:''}<button onclick="share()">Copy my score</button>`:q.link?`<h2>All four are green! Name the show</h2><input id="g" placeholder="Type the sitcom"><button onclick="guess()">Lock it in</button>${q.bad>1?`<p>Initials: ${l.s.split(' ').map(x=>x[0]).join(' ')}</p>`:''}`:`<button class="big" ${q.pick.length==4?'':'disabled'} onclick="link()">Link ${q.pick.length}/4 picked</button><button class="big" disabled>🔒 Name the show (+500)</button>`;save()}
+window.open_=open;
+function pick(i){const q=S.s[n],a=L[n].w[i].a;q.pick=q.pick.includes(a)?q.pick.filter(x=>x!=a):q.pick.length<4?[...q.pick,a]:q.pick;draw()}
+function help(i,k){const q=S.s[n],a=L[n].w[i].a;if(!q[k].includes(a))q[k].push(a);draw()}
+function party(e){for(let i=0;i<30;i++){const d=document.createElement('div');d.className='fx';d.textContent=e[i%e.length];d.style.left=Math.random()*95+'vw';d.style.animationDelay=Math.random()+'s';document.body.append(d);setTimeout(()=>d.remove(),3400)}}
+function link(){const q=S.s[n],w=L[n].w,wrong=q.pick.filter(a=>!w.find(o=>o.a==a).core);
+if(!wrong.length){q.link=1;say('Yes! All four belong together. +200');party(['⭐','🛋️','✨'])}else{q.pen+=30;
+if(wrong.length<3){q.out.push(...wrong);q.pick=q.pick.filter(a=>!wrong.includes(a));say(`${wrong.join(' and ')} ${wrong.length>1?'are guest stars':'is a guest star'}. Removed, −30. Pick again.`)}else say('Most of these are from different shows. −30, try another mix.')}draw()}
+const clean=s=>s.toLowerCase().replace(/&/g,'and').replace(/[^a-z]/g,'').replace(/^the/,'');
+const ALIAS=['friends','how i met your mother,how i met,himym','big bang theory,big bang,tbbt','fresh prince of bel air,fresh prince,prince of bel air','office','seinfeld','cheers','frasier','scrubs','malcolm in the middle,malcolm'];
+function dist(a,b){let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!=b[j-1]));p=c}return p[b.length]}
+const match=(v,i)=>ALIAS[i].split(',').map(clean).some(t=>dist(clean(v),t)<=(t.length<5?0:t.length<9?2:3));
+function guess(){const q=S.s[n];if(match($('g').value,n)){q.done=1;S.max=Math.max(S.max,Math.min(9,n+1));say('Bazinga! '+L[n].s+'. +500');party(['🎉','📺','🏆'])}else{q.bad++;say('Not that one. No points lost, try again.')}draw()}
+function share(){navigator.clipboard.writeText(`I scored ${total()} on Solve Sitcom. ${location.href}`).then(()=>say('Copied!'))}
+const at=e=>{const c=document.elementFromPoint(e.clientX,e.clientY)?.dataset.i;return c==null?null:+c};
+function line(a,b){let x=a%N,y=a/N|0,dx=b%N-x,dy=(b/N|0)-y,k=Math.max(Math.abs(dx),Math.abs(dy));if(dx&&dy&&Math.abs(dx)!=Math.abs(dy))return[a];return Array.from({length:k+1},(_,j)=>(y+Math.sign(dy)*j)*N+x+Math.sign(dx)*j)}
+const paint=()=>[...$('grid').children].forEach((c,i)=>c.classList.toggle('sel',sel.includes(i)));
+function check(){const q=S.s[n],s=sel.map(i=>G[i]).join(''),o=L[n].w.find(o=>!q.f.includes(o.a)&&(o.a==s||o.a==[...s].reverse().join('')));if(o){o.p=[...sel];q.f.push(o.a);say(`${o.a}! +${50-(q.h.includes(o.a)?10:0)-(q.l.includes(o.a)?20:0)}`)}start=null;sel=[];draw()}
+let down=null;$('grid').onpointerdown=e=>{const i=at(e);if(i==null)return;down=i;if(start==null){sel=[i];paint()}};
+$('grid').onpointermove=e=>{const i=at(e);if(down!=null&&i!=null&&i!=down){start=null;sel=line(down,i);paint()}};
+window.onpointerup=e=>{if(down==null)return;const i=at(e);if(sel.length>1&&start==null)check();else if(start!=null&&i!=null&&i!=start){sel=line(start,i);check()}else{start=down;sel=[down];paint()}down=null};
+open(S.max);
+</script></body></html>
